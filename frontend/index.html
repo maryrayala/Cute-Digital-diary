@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 My Cute Diary 🌸</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-pink">
+
+    <div id="emoji-background"></div>
+
+    <div id="intro-splash" onclick="startApp()">
+        <div class="intro-content">
+            <div class="intro-cat">🐱✨</div>
+            <h1 class="intro-title">My Cute Digital Diary</h1>
+            <p class="intro-subtitle">Tap anywhere to enter...</p>
+        </div>
+    </div>
+
+    <audio id="meow-sound" src="https://actions.google.com/sounds/v1/animals/cat_purr_meow.ogg" preload="auto"></audio>
+    <audio id="bg-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop preload="auto"></audio>
+
+    <div class="controls-wrapper">
+        <button id="music-toggle" onclick="toggleMusic()" title="Play Cozy Music">🎧 Play Lo-Fi</button>
+        
+        <div class="theme-container">
+            <button class="theme-dot pink" onclick="setTheme('pink')" title="Kawaii Pink"></button>
+            <button class="theme-dot mint" onclick="setTheme('mint')" title="Mint Matcha"></button>
+            <button class="theme-dot lavender" onclick="setTheme('lavender')" title="Lavender Dreams"></button>
+            <button class="theme-dot midnight" onclick="setTheme('midnight')" title="Midnight Cat"></button>
+        </div>
+    </div>
+
+    <main class="app-container hidden-app" id="main-app">
+        
+        <section id="login-box" class="diary-card pin-card">
+            <div class="floating-emoji">🐱</div>
+            <h1>My Secret Diary</h1>
+            <p class="subtitle">Enter your secret magic PIN to open</p>
+            <div>
+                <input type="password" id="pin" placeholder="••••" maxlength="4" inputmode="numeric">
+            </div>
+            <button onclick="login()" class="btn btn-pop">Unlock Memories ✨</button>
+        </section>
+
+        <div id="diary-dashboard" class="dashboard-grid hidden">
+            
+            <aside class="left-panel-wrapper">
+                <div class="diary-card panel-card">
+                    <div class="calendar-header">
+                        <button onclick="changeMonth(-1)">‹</button>
+                        <h3 id="calendar-month-year">June 2026</h3>
+                        <button onclick="changeMonth(1)">›</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                    </div>
+                    <div id="calendar-grid" class="calendar-grid"></div>
+                </div>
+
+                <div class="diary-card panel-card history-mini-card">
+                    <div class="section-title-bar">
+                        <h3>🌸 Saved Entries</h3>
+                        <input type="text" id="search-bar" oninput="searchEntries()" placeholder="🔍 Search...">
+                    </div>
+                    <div id="entries-list"></div>
+                </div>
+            </aside>
+
+            <section class="diary-card main-content-card">
+                <header class="diary-header">
+                    <h2>Welcome back! 📖</h2>
+                    <button onclick="logout()" class="btn btn-secondary">Lock Up 🔒</button>
+                </header>
+
+                <div class="entry-form">
+                    <div class="prompt-box">
+                        <span class="prompt-tag">Today's Prompt 🌟</span>
+                        <p id="daily-prompt-text">Loading inspiration...</p>
+                    </div>
+
+                    <div class="form-row">
+                        <input type="text" id="entry-title" placeholder="Title your beautiful day...">
+                        <input type="date" id="entry-date">
+                    </div>
+                    
+                    <div class="mood-selector">
+                        <span>How are you feeling?</span>
+                        <div class="mood-options">
+                            <label><input type="radio" name="mood" value="😊" checked> <span>😊 Happy</span></label>
+                            <label><input type="radio" name="mood" value="🥰"> <span>🥰 Loved</span></label>
+                            <label><input type="radio" name="mood" value="😴"> <span>😴 Sleepy</span></label>
+                            <label><input type="radio" name="mood" value="😢"> <span>😢 Sad</span></label>
+                            <label><input type="radio" name="mood" value="⚡"> <span>⚡ Productive</span></label>
+                        </div>
+                    </div>
+
+                    <div class="rich-toolbar">
+                        <button type="button" onclick="formatDoc('bold')" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                        <button type="button" onclick="formatDoc('italic')" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                        <button type="button" onclick="formatDoc('underline')" title="Underline"><i class="fa-solid fa-underline"></i></button>
+                        <button type="button" onclick="formatDoc('insertUnorderedList')" title="Bullet List"><i class="fa-solid fa-list-ul"></i></button>
+                        <button type="button" onclick="addHeartSticker()" title="Add Heart">💖</button>
+                        <button type="button" onclick="addStarSticker()" title="Add Star">⭐</button>
+                    </div>
+
+                    <div id="editor" contenteditable="true" placeholder="Spill your thoughts here... Take all the space you need! ✨"></div>
+                    
+                    <button onclick="saveEntry()" class="btn btn-pop">Save to Server 💖</button>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
