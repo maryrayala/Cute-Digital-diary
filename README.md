@@ -1,0 +1,1 @@
+Cute Digital Diary is a secure and aesthetic journaling web app designed for personal use. It features a PIN-protected login system, a smooth and responsive UI, and a simple backend for saving entries. It helps users safely write, store, and revisit their daily thoughts in a private space.
